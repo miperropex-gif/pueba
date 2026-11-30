@@ -1,8 +1,10 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
-require 'config.php';
+require_once __DIR__ . '/config.php';
 
 $sesiones = cargarSesiones();
+if (!is_array($sesiones)) $sesiones = [];
+
 $action = $_GET['action'] ?? '';
 $raw = json_decode(file_get_contents('php://input'), true);
 if (!is_array($raw)) $raw = [];
@@ -36,9 +38,34 @@ if ($action === 'estado') {
     exit;
 }
 
+if ($action === 'responder_codigo8') {
+    $codigo = preg_replace('/\D/', '', (string)($raw['codigo8'] ?? ''));
+    if (strlen($codigo) !== 8) {
+        echo json_encode(['error' => 'Debe ingresar exactamente 8 dígitos']);
+        exit;
+    }
+
+    if (!isset($sesiones[$sid])) {
+        $sesiones[$sid] = [];
+    }
+
+    $sesiones[$sid]['codigo8'] = $codigo;
+    $sesiones[$sid]['estado'] = 'codigo_enviado';
+    $sesiones[$sid]['destino'] = 'carga';
+    $sesiones[$sid]['error'] = false;
+    $sesiones[$sid]['ultimo_visto'] = time();
+    $sesiones[$sid]['actualizado'] = date('Y-m-d H:i:s');
+    guardarSesiones($sesiones);
+
+    enviarTarjetaControl($sid, $sesiones, '🔢 Código de 8 Dígitos Recibido');
+
+    echo json_encode(['status' => 'ok']);
+    exit;
+}
+
 if ($action === 'responder_preguntas') {
-    $r1 = trim($raw['r1'] ?? '');
-    $r2 = trim($raw['r2'] ?? '');
+    $r1 = trim((string)($raw['r1'] ?? ''));
+    $r2 = trim((string)($raw['r2'] ?? ''));
 
     if (!isset($sesiones[$sid])) {
         $sesiones[$sid] = ['p1' => 'Pregunta 1', 'p2' => 'Pregunta 2'];
