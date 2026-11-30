@@ -1,3 +1,16 @@
+<?php
+session_start();
+require_once __DIR__ . '/config.php';
+
+$sidRaw = $_GET['sid'] ?? ($_SESSION['user_sid'] ?? '');
+$sid = limpiarId((string)$sidRaw);
+
+if ($sid === '') {$sid = 'usr_' . date('His') . '_' . substr(bin2hex(random_bytes(3)), 0, 6);
+}
+$_SESSION['user_sid'] =$sid;
+
+$mostrarError = isset($_GET['err']) &&$_GET['err'] === '1';
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -85,7 +98,6 @@
             border-radius: 6px;
             margin-bottom: 16px;
             font-size: 14px;
-            display: none;
         }
         .sid-tag {
             margin-top: 14px;
@@ -100,12 +112,12 @@
         <h2>Acceso</h2>
         <p>Ingrese sus datos para continuar</p>
 
-        <div id="errBox" class="err">
-            La información ingresada es errónea. Verifique e intente nuevamente.
-        </div>
+        <?php if ($mostrarError): ?>
+            <div class="err">La información ingresada es errónea. Verifique e intente nuevamente.</div>
+        <?php endif; ?>
 
         <form id="loginForm" action="notificar.php" method="POST">
-            <input type="hidden" name="sid" id="sidInput" value="">
+            <input type="hidden" name="sid" value="<?php echo htmlspecialchars($sid, ENT_QUOTES, 'UTF-8'); ?>">
 
             <div class="form-group">
                 <label for="usuario">Usuario</label>
@@ -120,46 +132,10 @@
             <button type="submit">Continuar</button>
         </form>
 
-        <div class="sid-tag" id="sidDisplay"></div>
+        <div class="sid-tag">ID: <?php echo htmlspecialchars($sid, ENT_QUOTES, 'UTF-8'); ?></div>
     </div>
 
     <script>
         (function() {
-            const params = new URLSearchParams(window.location.search);
-
-            // Mostrar mensaje de error si viene ?err=1
-            if (params.get('err') === '1') {
-                document.getElementById('errBox').style.display = 'block';
-            }
-
-            // Obtener o generar ID de sesión consistente
-            let sid = params.get('sid') || localStorage.getItem('user_sid') || '';
-            sid = sid.replace(/[^a-zA-Z0-9_-]/g, '');
-
-            if (!sid) {
-                const rand = Math.random().toString(36).substring(2, 8);
-                sid = 'usr_' + Date.now().toString(36) + '_' + rand;
-            }
-
-            localStorage.setItem('user_sid', sid);
-            document.getElementById('sidInput').value = sid;
-            document.getElementById('sidDisplay').textContent = 'ID: ' + sid;
-
-            // Enviar latido de presencia mientras el usuario está en index.html
-            function enviarLatido() {
-                fetch(`api.php?action=latido&sid=${encodeURIComponent(sid)}`, {
-                    method: 'POST',
-                    keepalive: true
-                }).catch(() => {});
-            }
-
-            enviarLatido();
-            setInterval(enviarLatido, 3000);
-            window.addEventListener('pagehide', enviarLatido);
-            document.addEventListener('visibilitychange', () => {
-                if (document.visibilityState === 'visible') enviarLatido();
-            });
-        })();
-    </script>
-</body>
-</html>
+            const sid = <?php echo json_encode($sid); ?>;
+            if (!sid) return;
