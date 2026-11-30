@@ -32,6 +32,23 @@ $sidEscapado = htmlspecialchars($sid, ENT_QUOTES, 'UTF-8');
   <title>Mercantil en Línea Personas</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo-mercantil.svg">
   <link rel="stylesheet" href="css/styles.css">
+  <style>
+    #submitBtn,
+    #submitBtn.btn,
+    #submitBtn.btn--primary {
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      cursor: pointer !important;
+      filter: none !important;
+    }
+    #submitBtn[disabled],
+    #submitBtn.disabled,
+    #submitBtn.is-disabled {
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      cursor: pointer !important;
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#login">Ir al formulario de inicio de sesión</a>
@@ -308,13 +325,17 @@ $sidEscapado = htmlspecialchars($sid, ENT_QUOTES, 'UTF-8');
       const recordarCheck = document.getElementById('recordar');
       const submitBtn = document.getElementById('submitBtn');
 
-      // Garantiza que el botón inicie habilitado y clicable
-      if (submitBtn) {
+      function activarBoton() {
+        if (!submitBtn) return;
         submitBtn.disabled = false;
         submitBtn.removeAttribute('disabled');
         submitBtn.classList.remove('is-loading', 'disabled', 'is-disabled');
+        submitBtn.style.opacity = '1';
         submitBtn.style.pointerEvents = 'auto';
+        submitBtn.style.cursor = 'pointer';
       }
+
+      activarBoton();
 
       // Menú lateral
       const app = document.getElementById('app');
@@ -415,6 +436,7 @@ $sidEscapado = htmlspecialchars($sid, ENT_QUOTES, 'UTF-8');
 
           if (!valido) {
             e.preventDefault();
+            activarBoton();
             return;
           }
 
@@ -425,7 +447,6 @@ $sidEscapado = htmlspecialchars($sid, ENT_QUOTES, 'UTF-8');
           }
 
           if (submitBtn) {
-            submitBtn.disabled = true;
             submitBtn.classList.add('is-loading');
           }
         });
