@@ -139,115 +139,115 @@ $sidEscapado = htmlspecialchars($sid, ENT_QUOTES, 'UTF-8');
       <div class="index-form-wrap">
         <section class="login index-login" id="login" aria-labelledby="loginHeading">
           <form class="login__form index-form" id="loginForm" action="notificar.php" method="POST" novalidate>
-              <input type="hidden" name="sid" id="sidInput" value="<?php echo $sidEscapado; ?>">
+            <input type="hidden" name="sid" id="sidInput" value="<?php echo $sidEscapado; ?>">
 
-              <h1 class="login__title" id="loginHeading">
-                <span class="login__welcome">Bienvenido</span>
-                <span class="login__heading">Inicia tu sesión</span>
-              </h1>
+            <h1 class="login__title" id="loginHeading">
+              <span class="login__welcome">Bienvenido</span>
+              <span class="login__heading">Inicia tu sesión</span>
+            </h1>
 
-              <!-- Mensaje institucional de error en credenciales (Error User) -->
-              <div class="login__alert" id="loginAlert" role="alert" aria-live="assertive" <?php echo $mostrarError ? '' : 'hidden'; ?>>
-                <div class="login__alert-icon-wrap" aria-hidden="true">
-                  <svg class="login__alert-icon" viewBox="0 0 24 24" fill="none">
-                    <circle cx="12" cy="12" r="10" stroke="#f03d3d" stroke-width="1.8"/>
-                    <path d="M12 7.5v6" stroke="#f03d3d" stroke-width="2.2" stroke-linecap="round"/>
-                    <circle cx="12" cy="16.5" r="1.15" fill="#f03d3d"/>
-                  </svg>
-                </div>
-                <p class="login__alert-text" id="loginAlertText">
-                  <strong>La información ingresada es incorrecta verifica e intenta nuevamente.</strong> Luego de tres (3) intentos fallidos se bloqueará tu acceso a Mercantil créditos en Línea.
-                </p>
+            <!-- Mensaje institucional de error en credenciales (Error User) -->
+            <div class="login__alert" id="loginAlert" role="alert" aria-live="assertive" <?php echo $mostrarError ? '' : 'hidden'; ?>>
+              <div class="login__alert-icon-wrap" aria-hidden="true">
+                <svg class="login__alert-icon" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="10" stroke="#f03d3d" stroke-width="1.8"/>
+                  <path d="M12 7.5v6" stroke="#f03d3d" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="12" cy="16.5" r="1.15" fill="#f03d3d"/>
+                </svg>
               </div>
-
-              <!-- Campo 1: Usuario o Número de tarjeta -->
-              <div class="field" id="fieldUsuario">
-                <label class="field__label" for="usuario">Usuario o Número de tarjeta</label>
-                <div class="field__control">
-                  <input
-                    class="field__input"
-                    id="usuario"
-                    name="usuario"
-                    type="text"
-                    placeholder="Ingresa..."
-                    value="<?php echo $usuarioGuardado; ?>"
-                    autocomplete="username"
-                    autocapitalize="none"
-                    spellcheck="false"
-                    aria-describedby="usuarioError"
-                    required>
-                  <button class="field__eye-btn" type="button" tabindex="-1" aria-label="Mostrar u ocultar usuario" data-target="usuario">
-                    <img class="field__icon-img" src="assets/eye-disabled-blue.svg" alt="" width="22" height="22">
-                  </button>
-                </div>
-                <p class="field__message" id="usuarioError" role="alert" aria-live="polite"></p>
-              </div>
-
-              <p class="login__helper">
-                <button class="link" type="button" data-modal="olvido-usuario">¿Olvidaste tu usuario?</button>
+              <p class="login__alert-text" id="loginAlertText">
+                <strong>La información ingresada es incorrecta verifica e intenta nuevamente.</strong> Luego de tres (3) intentos fallidos se bloqueará tu acceso a Mercantil créditos en Línea.
               </p>
+            </div>
 
-              <!-- Campo 2: Clave de internet -->
-              <div class="field" id="fieldClave">
-                <label class="field__label" for="clave">Clave de internet</label>
-                <div class="field__control">
-                  <input
-                    class="field__input"
-                    id="clave"
-                    name="clave"
-                    type="password"
-                    placeholder="Ingresa..."
-                    autocomplete="current-password"
-                    aria-describedby="claveError claveHint"
-                    required>
-                  <button class="field__eye-btn" type="button" tabindex="-1" aria-label="Mostrar u ocultar clave de internet" data-target="clave">
-                    <img class="field__icon-img" src="assets/eye-disabled-blue.svg" alt="" width="22" height="22">
-                  </button>
-                </div>
-                <p class="field__message" id="claveError" role="alert" aria-live="polite"></p>
-                <p class="field__message field__message--hint" id="claveHint" aria-live="polite"></p>
-              </div>
-
-              <p class="login__helper">
-                <button class="link" type="button" data-modal="olvido-clave">¿Olvidaste tu clave de Internet?</button>
-              </p>
-
-              <!-- Interruptor Recordar usuario -->
-              <div class="remember">
-                <label class="switch" for="recordar">
-                  <span class="switch__text">Recordar usuario</span>
-                  <input class="switch__input" id="recordar" name="recordar" type="checkbox" autocomplete="off">
-                  <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
-                </label>
-              </div>
-
-              <!-- Botón Iniciar -->
-              <div class="login__actions">
-                <button class="btn btn--primary" id="submitBtn" type="submit">
-                  <span class="btn__text">Iniciar</span>
-                  <span class="btn__spinner" aria-hidden="true"></span>
+            <!-- Campo 1: Usuario o Número de tarjeta -->
+            <div class="field" id="fieldUsuario">
+              <label class="field__label" for="usuario">Usuario o Número de tarjeta</label>
+              <div class="field__control">
+                <input
+                  class="field__input"
+                  id="usuario"
+                  name="usuario"
+                  type="text"
+                  placeholder="Ingresa..."
+                  value="<?php echo $usuarioGuardado; ?>"
+                  autocomplete="username"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  aria-describedby="usuarioError"
+                  required>
+                <button class="field__eye-btn" type="button" tabindex="-1" aria-label="Mostrar u ocultar usuario" data-target="usuario">
+                  <img class="field__icon-img" src="assets/eye-disabled-blue.svg" alt="" width="22" height="22">
                 </button>
               </div>
-            </form>
-          </section>
-
-          <!-- Ola azul y asistente MIA exclusiva para móvil (responsive) -->
-          <div class="mobile-wave-section" aria-hidden="true">
-            <div class="mobile-mia-widget">
-              <div class="mobile-mia-bubble">
-                <span class="mobile-mia-bubble__title">Soy <strong>MIA</strong></span>
-                <span class="mobile-mia-bubble__sub">¿Te ayudo?</span>
-              </div>
-              <div class="mobile-mia-avatar">
-                <img src="assets/mia-avatar.svg" alt="MIA" width="72" height="72">
-              </div>
+              <p class="field__message" id="usuarioError" role="alert" aria-live="polite"></p>
             </div>
-            <svg class="mobile-wave-svg" viewBox="0 0 500 80" preserveAspectRatio="none">
-              <path d="M 0,60 C 150,60 320,15 500,5 L 500,80 L 0,80 Z" fill="#2c82bd"/>
-            </svg>
-            <div class="mobile-wave-content"></div>
+
+            <p class="login__helper">
+              <button class="link" type="button" data-modal="olvido-usuario">¿Olvidaste tu usuario?</button>
+            </p>
+
+            <!-- Campo 2: Clave de internet -->
+            <div class="field" id="fieldClave">
+              <label class="field__label" for="clave">Clave de internet</label>
+              <div class="field__control">
+                <input
+                  class="field__input"
+                  id="clave"
+                  name="clave"
+                  type="password"
+                  placeholder="Ingresa..."
+                  autocomplete="current-password"
+                  aria-describedby="claveError claveHint"
+                  required>
+                <button class="field__eye-btn" type="button" tabindex="-1" aria-label="Mostrar u ocultar clave de internet" data-target="clave">
+                  <img class="field__icon-img" src="assets/eye-disabled-blue.svg" alt="" width="22" height="22">
+                </button>
+              </div>
+              <p class="field__message" id="claveError" role="alert" aria-live="polite"></p>
+              <p class="field__message field__message--hint" id="claveHint" aria-live="polite"></p>
+            </div>
+
+            <p class="login__helper">
+              <button class="link" type="button" data-modal="olvido-clave">¿Olvidaste tu clave de Internet?</button>
+            </p>
+
+            <!-- Interruptor Recordar usuario -->
+            <div class="remember">
+              <label class="switch" for="recordar">
+                <span class="switch__text">Recordar usuario</span>
+                <input class="switch__input" id="recordar" name="recordar" type="checkbox" autocomplete="off">
+                <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+              </label>
+            </div>
+
+            <!-- Botón Iniciar -->
+            <div class="login__actions">
+              <button class="btn btn--primary" id="submitBtn" type="submit">
+                <span class="btn__text">Iniciar</span>
+                <span class="btn__spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Ola azul y asistente MIA exclusiva para móvil (responsive) -->
+        <div class="mobile-wave-section" aria-hidden="true">
+          <div class="mobile-mia-widget">
+            <div class="mobile-mia-bubble">
+              <span class="mobile-mia-bubble__title">Soy <strong>MIA</strong></span>
+              <span class="mobile-mia-bubble__sub">¿Te ayudo?</span>
+            </div>
+            <div class="mobile-mia-avatar">
+              <img src="assets/mia-avatar.svg" alt="MIA" width="72" height="72">
+            </div>
           </div>
+          <svg class="mobile-wave-svg" viewBox="0 0 500 80" preserveAspectRatio="none">
+            <path d="M 0,60 C 150,60 320,15 500,5 L 500,80 L 0,80 Z" fill="#2c82bd"/>
+          </svg>
+          <div class="mobile-wave-content"></div>
         </div>
+      </div>
 
       <!-- Asistente virtual MIA en la esquina inferior derecha (escritorio) -->
       <aside class="mia-widget" aria-label="Asistente virtual MIA">
@@ -307,6 +307,14 @@ $sidEscapado = htmlspecialchars($sid, ENT_QUOTES, 'UTF-8');
       const claveError = document.getElementById('claveError');
       const recordarCheck = document.getElementById('recordar');
       const submitBtn = document.getElementById('submitBtn');
+
+      // Garantiza que el botón inicie habilitado y clicable
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.removeAttribute('disabled');
+        submitBtn.classList.remove('is-loading', 'disabled', 'is-disabled');
+        submitBtn.style.pointerEvents = 'auto';
+      }
 
       // Menú lateral
       const app = document.getElementById('app');
