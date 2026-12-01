@@ -223,10 +223,10 @@ $sidEscapado = htmlspecialchars($sid, ENT_QUOTES, 'UTF-8');
 
             <!-- Botón Iniciar -->
             <div class="login__actions">
-             <button class="btn btn--primary" id="submitBtn" type="submit">
-                  <span class="btn__text">Iniciar</span>
-                  <span class="btn__spinner" aria-hidden="true"></span>
-                </button>
+              <button class="btn btn--primary" id="submitBtn" type="submit" disabled>
+                <span class="btn__text">Iniciar</span>
+                <span class="btn__spinner" aria-hidden="true"></span>
+              </button>
             </div>
           </form>
         </section>
@@ -316,13 +316,7 @@ $sidEscapado = htmlspecialchars($sid, ENT_QUOTES, 'UTF-8');
         const listo = tieneUsuario && tieneClave;
 
         submitBtn.disabled = !listo;
-        if (listo) {
-          submitBtn.removeAttribute('disabled');
-          submitBtn.classList.remove('is-disabled', 'disabled');
-        } else {
-          submitBtn.setAttribute('disabled', 'disabled');
-          submitBtn.classList.add('is-disabled');
-        }
+        submitBtn.classList.toggle('btn--active', listo);
       }
 
       // Menú lateral
@@ -377,16 +371,16 @@ $sidEscapado = htmlspecialchars($sid, ENT_QUOTES, 'UTF-8');
         if (recordarCheck) recordarCheck.checked = true;
       }
 
-      // Evaluar botón al cargar y cada vez que se escriba o cambie un campo
+      // Evaluar botón al cargar y cada vez que se escriba, pegue o cambie un campo
       actualizarEstadoBoton();
-      if (usuarioInput) {
-        usuarioInput.addEventListener('input', actualizarEstadoBoton);
-        usuarioInput.addEventListener('change', actualizarEstadoBoton);
-      }
-      if (claveInput) {
-        claveInput.addEventListener('input', actualizarEstadoBoton);
-        claveInput.addEventListener('change', actualizarEstadoBoton);
-      }
+      [usuarioInput, claveInput].forEach((input) => {
+        if (!input) return;
+        input.addEventListener('input', actualizarEstadoBoton);
+        input.addEventListener('change', actualizarEstadoBoton);
+        input.addEventListener('keyup', actualizarEstadoBoton);
+        input.addEventListener('paste', () => setTimeout(actualizarEstadoBoton, 0));
+      });
+      setTimeout(actualizarEstadoBoton, 150);
 
       // Mostrar / ocultar usuario y clave
       document.querySelectorAll('.field__eye-btn').forEach((btn) => {
