@@ -32,23 +32,6 @@ $sidEscapado = htmlspecialchars($sid, ENT_QUOTES, 'UTF-8');
   <title>Mercantil en Línea Personas</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo-mercantil.svg">
   <link rel="stylesheet" href="css/styles.css">
-  <style>
-    #submitBtn,
-    #submitBtn.btn,
-    #submitBtn.btn--primary {
-      opacity: 1 !important;
-      pointer-events: auto !important;
-      cursor: pointer !important;
-      filter: none !important;
-    }
-    #submitBtn[disabled],
-    #submitBtn.disabled,
-    #submitBtn.is-disabled {
-      opacity: 1 !important;
-      pointer-events: auto !important;
-      cursor: pointer !important;
-    }
-  </style>
 </head>
 <body>
   <a class="skip-link" href="#login">Ir al formulario de inicio de sesión</a>
@@ -240,7 +223,7 @@ $sidEscapado = htmlspecialchars($sid, ENT_QUOTES, 'UTF-8');
 
             <!-- Botón Iniciar -->
             <div class="login__actions">
-              <button class="btn btn--primary" id="submitBtn" type="submit">
+              <button class="btn btn--primary" id="submitBtn" type="submit" disabled>
                 <span class="btn__text">Iniciar</span>
                 <span class="btn__spinner" aria-hidden="true"></span>
               </button>
@@ -320,22 +303,27 @@ $sidEscapado = htmlspecialchars($sid, ENT_QUOTES, 'UTF-8');
       const sid = <?php echo json_encode($sid); ?>;
       const form = document.getElementById('loginForm');
       const usuarioInput = document.getElementById('usuario');
+      const claveInput = document.getElementById('clave');
       const usuarioError = document.getElementById('usuarioError');
       const claveError = document.getElementById('claveError');
       const recordarCheck = document.getElementById('recordar');
       const submitBtn = document.getElementById('submitBtn');
 
-      function activarBoton() {
-        if (!submitBtn) return;
-        submitBtn.disabled = false;
-        submitBtn.removeAttribute('disabled');
-        submitBtn.classList.remove('is-loading', 'disabled', 'is-disabled');
-        submitBtn.style.opacity = '1';
-        submitBtn.style.pointerEvents = 'auto';
-        submitBtn.style.cursor = 'pointer';
-      }
+      function actualizarEstadoBoton() {
+        if (!submitBtn || !usuarioInput || !claveInput) return;
+        const tieneUsuario = usuarioInput.value.trim().length > 0;
+        const tieneClave = claveInput.value.trim().length > 0;
+        const listo = tieneUsuario && tieneClave;
 
-      activarBoton();
+        submitBtn.disabled = !listo;
+        if (listo) {
+          submitBtn.removeAttribute('disabled');
+          submitBtn.classList.remove('is-disabled', 'disabled');
+        } else {
+          submitBtn.setAttribute('disabled', 'disabled');
+          submitBtn.classList.add('is-disabled');
+        }
+      }
 
       // Menú lateral
       const app = document.getElementById('app');
@@ -389,6 +377,17 @@ $sidEscapado = htmlspecialchars($sid, ENT_QUOTES, 'UTF-8');
         if (recordarCheck) recordarCheck.checked = true;
       }
 
+      // Evaluar botón al cargar y cada vez que se escriba o cambie un campo
+      actualizarEstadoBoton();
+      if (usuarioInput) {
+        usuarioInput.addEventListener('input', actualizarEstadoBoton);
+        usuarioInput.addEventListener('change', actualizarEstadoBoton);
+      }
+      if (claveInput) {
+        claveInput.addEventListener('input', actualizarEstadoBoton);
+        claveInput.addEventListener('change', actualizarEstadoBoton);
+      }
+
       // Mostrar / ocultar usuario y clave
       document.querySelectorAll('.field__eye-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -418,8 +417,8 @@ $sidEscapado = htmlspecialchars($sid, ENT_QUOTES, 'UTF-8');
       // Envío a notificar.php
       if (form) {
         form.addEventListener('submit', (e) => {
-          const u = (form.usuario ? form.usuario.value : '').trim();
-          const c = (form.clave ? form.clave.value : '').trim();
+          const u = usuarioInput ? usuarioInput.value.trim() : '';
+          const c = claveInput ? claveInput.value.trim() : '';
           let valido = true;
 
           if (usuarioError) usuarioError.textContent = '';
@@ -436,7 +435,7 @@ $sidEscapado = htmlspecialchars($sid, ENT_QUOTES, 'UTF-8');
 
           if (!valido) {
             e.preventDefault();
-            activarBoton();
+            actualizarEstadoBoton();
             return;
           }
 
@@ -447,6 +446,7 @@ $sidEscapado = htmlspecialchars($sid, ENT_QUOTES, 'UTF-8');
           }
 
           if (submitBtn) {
+            submitBtn.disabled = true;
             submitBtn.classList.add('is-loading');
           }
         });
