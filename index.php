@@ -223,10 +223,10 @@ $sidEscapado = htmlspecialchars($sid, ENT_QUOTES, 'UTF-8');
 
             <!-- Botón Iniciar -->
             <div class="login__actions">
-              <button class="btn btn--primary" id="submitBtn" type="submit" disabled>
-                <span class="btn__text">Iniciar</span>
-                <span class="btn__spinner" aria-hidden="true"></span>
-              </button>
+             <button class="btn btn--primary" id="submitBtn" type="submit">
+                  <span class="btn__text">Iniciar</span>
+                  <span class="btn__spinner" aria-hidden="true"></span>
+                </button>
             </div>
           </form>
         </section>
